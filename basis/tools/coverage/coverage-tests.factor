@@ -1,8 +1,9 @@
 ! Copyright (C) 2014 Jon Harper.
 ! See https://factorcode.org/license.txt for BSD license.
 USING: arrays kernel sequences sorting tools.coverage
-tools.coverage.private tools.coverage.testvocab
-tools.coverage.testvocab.child tools.coverage.testvocab.private
+tools.coverage.generic-testvocab tools.coverage.private
+tools.coverage.testvocab tools.coverage.testvocab.child
+tools.coverage.testvocab.private
 tools.test vocabs.loader ;
 
 { "foo.private" } [ "foo" private-vocab-name ] unit-test
@@ -47,6 +48,10 @@ tools.test vocabs.loader ;
 } [ "tools.coverage.testvocab" [ reload ] [ test-coverage sort ] bi ] unit-test
 
 { 0.75 } [ "tools.coverage.testvocab.child" [ reload ] [ %coverage ] bi ] unit-test
+
+{ 0.0 } [
+  "tools.coverage.generic-testvocab" [ reload ] [ %coverage ] bi
+] unit-test
 
 {
   {
